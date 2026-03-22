@@ -24,14 +24,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className="scroll-smooth">
       <head>
         <meta name="google-adsense-account" content="ca-pub-1039385271790053" />
         {/* Google Tag Manager Head Script */}
         <GoogleTagManager gtmId="GTM-5JWFGN9F" />
         <GoogleAnalytics gaId="G-8ZYEDWVYLT" />
       </head>
-      <body className="antialiased w-[100vw] min-h-[100%]">
+      <body className="antialiased w-full min-h-screen">
         
         {/* <!-- Google Tag Manager (noscript) --> */}
         <noscript>

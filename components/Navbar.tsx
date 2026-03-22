@@ -20,6 +20,9 @@ export const Navbar: React.FC = () => {
   }, []);
 
   const links = [
+    { href: "/#experience", label: "Experience" },
+    { href: "/#projects", label: "Projects" },
+    { href: "/#skills", label: "Skills" },
     { href: "/blog", label: "Blog" },
   ];
 
@@ -128,7 +131,7 @@ export const Navbar: React.FC = () => {
                     exit={{ rotate: 90, opacity: 0 }}
                     transition={{ duration: 0.2 }}
                   >
-                    <XMarkIcon className="w-6 h-6 text-white" />
+                    <XMarkIcon className="w-6 h-6 text-gray-700" />
                   </motion.div>
                 ) : (
                   <motion.div

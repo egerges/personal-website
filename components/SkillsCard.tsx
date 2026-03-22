@@ -51,12 +51,14 @@ export const SkillsCard: React.FC<{
                 className="relative group/icon flex items-center justify-center p-2"
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
-                whileHover={{ 
+                onFocus={() => setHoveredIndex(index)}
+                onBlur={() => setHoveredIndex(null)}
+                tabIndex={0}
+                whileHover={{
                   scale: 1.2,
                   transition: { duration: 0.3 }
                 }}
                 whileTap={{ scale: 0.9 }}
-                role="button"
                 aria-label={image.alt}
               >
                 {/* Hover Background */}
