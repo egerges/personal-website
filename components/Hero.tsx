@@ -112,10 +112,6 @@ const Hero: React.FC = () => {
         initial={{ opacity: 0, y: 50, scale: 0.9 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 1, ease: "easeOut" }}
-        whileHover={{ 
-          scale: 1.02,
-          transition: { duration: 0.3 }
-        }}
       >
         {/* Glowing Border Effect */}
         <div className="absolute inset-0 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20 blur-xl -z-10"></div>
@@ -139,27 +135,21 @@ const Hero: React.FC = () => {
             A Technology Consultant at XP3R, bridging the gap between complex technical challenges
             and strategic business solutions with innovative thinking and proven expertise.
           </motion.p>
-          <motion.p 
-            className="mt-2 sm:mt-3 text-xs sm:text-sm italic text-gray-600 leading-relaxed"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-          >
-            Empowering organizations to leverage technology strategically, optimize processes,
-            and drive digital transformation with tailored consulting solutions.
-          </motion.p>
-
           {/* Buttons */}
-          <motion.div 
+          <motion.div
             className="flex justify-center lg:justify-start gap-4 sm:gap-6 mt-6 sm:mt-8"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
           >
             <Button
               text="Work with me!"
-              variant="secondary"
+              variant="primary"
               link="/contact"/>
+            <Button
+              text="View My Work"
+              variant="secondary"
+              link="#projects"/>
           </motion.div>
         </motion.div>
         
@@ -188,7 +178,7 @@ const Hero: React.FC = () => {
           >
             <Image 
               src={"/hero.png"} 
-              alt={"Elio Pic"} 
+              alt={"Elio Gerges, Technology Consultant"} 
               fill
               sizes="(max-width: 640px) 224px, (max-width: 768px) 256px, (max-width: 1024px) 288px, (max-width: 1280px) 320px, 352px"
               className="object-contain drop-shadow-2xl rounded-2xl filter brightness-110 contrast-110"

@@ -70,13 +70,9 @@ export const ExpandableCard: React.FC<ExpandableCardProps> = ({
           setIsExpanded(!isExpanded);
         }
       }}
-      whileHover={{ 
+      whileHover={{
         scale: 1.02,
-        rotateX: 2,
         transition: { duration: 0.4, ease: "easeOut" }
-      }}
-      style={{
-        transformStyle: "preserve-3d",
       }}
     >
       {/* Futuristic Container */}
@@ -98,12 +94,19 @@ export const ExpandableCard: React.FC<ExpandableCardProps> = ({
         <div className="relative z-10 bg-white/80 backdrop-blur-xl rounded-3xl">
           {/* Image Section with Holographic Effect */}
           <div className="relative h-48 md:h-56 overflow-hidden rounded-t-3xl">
-            <Image
-              src={image}
-              alt={title}
-              fill
-              className="object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
-            />
+            {image ? (
+              <Image
+                src={image}
+                alt={title}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
+              />
+            ) : (
+              <div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-blue-900 to-purple-900 flex items-center justify-center">
+                <span className="text-4xl font-bold text-white/20">{category}</span>
+              </div>
+            )}
             
             {/* Holographic Overlay */}
             <motion.div
@@ -207,7 +210,7 @@ export const ExpandableCard: React.FC<ExpandableCardProps> = ({
 
             {/* Expandable Content */}
             <AnimatePresence>
-              {(isExpanded || isHovered) && (
+              {isExpanded && (
                 <motion.div
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
@@ -263,7 +266,7 @@ export const ExpandableCard: React.FC<ExpandableCardProps> = ({
                   </motion.div>
 
                   {/* Futuristic Action Buttons */}
-                  {links && (
+                  {links && (links.demo && links.demo !== "#" || links.github && links.github !== "#" || links.details && links.details !== "#") && (
                     <motion.div
                       className="flex gap-3"
                       initial={{ y: 20, opacity: 0 }}
@@ -271,7 +274,7 @@ export const ExpandableCard: React.FC<ExpandableCardProps> = ({
                       exit={{ y: 20, opacity: 0 }}
                       transition={{ delay: 0.3 }}
                     >
-                      {links.demo && (
+                      {links.demo && links.demo !== "#" && (
                         <motion.a
                           href={links.demo}
                           target="_blank"
@@ -288,7 +291,7 @@ export const ExpandableCard: React.FC<ExpandableCardProps> = ({
                           DEMO
                         </motion.a>
                       )}
-                      {links.github && (
+                      {links.github && links.github !== "#" && (
                         <motion.a
                           href={links.github}
                           target="_blank"
@@ -305,7 +308,7 @@ export const ExpandableCard: React.FC<ExpandableCardProps> = ({
                           CODE
                         </motion.a>
                       )}
-                      {links.details && (
+                      {links.details && links.details !== "#" && (
                         <motion.a
                           href={links.details}
                           target="_blank"
@@ -343,7 +346,7 @@ export const ExpandableCard: React.FC<ExpandableCardProps> = ({
                 }}
                 transition={{ duration: 0.3 }}
               >
-                <span>{isExpanded ? "COLLAPSE_DATA" : "SCAN_FOR_INFO"}</span>
+                <span>{isExpanded ? "Click to collapse" : "Click to expand"}</span>
                 <motion.div
                   className="flex gap-1"
                   animate={{

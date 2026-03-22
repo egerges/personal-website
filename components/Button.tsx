@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import Link from "next/link";
 
@@ -9,26 +11,27 @@ interface ButtonProps {
   variant?: "primary" | "secondary";
 }
 
+const MotionLink = motion.create(Link);
+
 const Button: React.FC<ButtonProps> = ({ text, link, variant = "primary" }) => {
   const buttonStyles = cn(
-    "px-6 py-3 rounded-lg font-medium text-lg transition-transform transform hover:scale-105 focus:ring-2 focus:ring-offset-2",
+    "inline-block px-6 py-3 rounded-xl font-medium text-lg shadow-xl hover:shadow-2xl transition-all duration-300 border border-white/20 backdrop-blur-sm relative overflow-hidden group focus:ring-2 focus:ring-offset-2 focus-visible:outline-none",
     variant === "primary"
-      ? "px-6 py-3 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 border border-white/20 backdrop-blur-sm relative overflow-hidden group"
-      : "px-6 py-3 bg-gradient-to-r from-[var(--color-blue-primary)] via-purple-500 to-[var(--color-pink-primary)] text-white hover:from-[var(--color-blue-light)] hover:via-purple-400 hover:to-[var(--color-pink-light)] focus:ring-[var(--color-blue-light)] rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 border border-white/20 backdrop-blur-sm relative overflow-hidden group"
+      ? "bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white focus:ring-blue-400"
+      : "bg-gradient-to-r from-[var(--color-blue-primary)] via-purple-500 to-[var(--color-pink-primary)] text-white hover:from-[var(--color-blue-light)] hover:via-purple-400 hover:to-[var(--color-pink-light)] focus:ring-[var(--color-blue-light)]"
   );
 
   return (
-    <motion.div
-      whileHover={{ scale: 1.1 }}
+    <MotionLink
+      href={link}
+      whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       className={buttonStyles}
-      data-cursor-color={variant === "primary" ? "var(--color-blue-primary)" : "var(--color-pink-primary)"}
     >
       {/* Glowing background effect */}
-      <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></div>
-      
-      <Link href={link}>{text}</Link>
-    </motion.div>
+      <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></span>
+      <span className="relative z-10">{text}</span>
+    </MotionLink>
   );
 };
 

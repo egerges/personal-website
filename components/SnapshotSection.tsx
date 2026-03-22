@@ -10,7 +10,7 @@ import {
 } from "@heroicons/react/24/solid";
 
 import { TextGeneratedEffect } from "@components/TextGeneratedEffect";
-import Button from "@components/Button";
+
 
 const SnapshotSection: React.FC = () => {
   const milestones = [
@@ -86,24 +86,26 @@ const SnapshotSection: React.FC = () => {
   };
 
   return (
-    <section className="relative w-full py-16 sm:py-20 lg:py-24">
+    <section id="experience" className="relative w-full py-16 sm:py-20 lg:py-24 scroll-mt-24">
       {/* Subtle Texture */}
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.8 }}
           className="text-center mb-16 sm:mb-20"
         >
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-blue-900 to-purple-900 mb-6">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-blue-900 to-purple-900 mb-6">
             <TextGeneratedEffect words="Professional Journey"/>
-          </h1>
-          <motion.p 
+          </h2>
+          <motion.p
             className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
             transition={{ delay: 0.5 }}
           >
             A timeline of growth, innovation, and professional excellence
@@ -113,7 +115,7 @@ const SnapshotSection: React.FC = () => {
         {/* Timeline Container */}
         <div className="relative">
           {/* Central Timeline Line */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 w-px bg-gradient-to-b from-blue-300 via-purple-300 to-blue-300 h-full hidden sm:block" />
+          <div className="absolute left-1/2 transform -translate-x-1/2 w-px bg-gradient-to-b from-blue-300 via-purple-300 to-blue-300 h-full hidden md:block" />
 
           {/* Milestones */}
           <div className="space-y-12 sm:space-y-16">
@@ -130,7 +132,7 @@ const SnapshotSection: React.FC = () => {
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                 >
                   {/* Timeline Node */}
-                  <div className="absolute left-1/2 transform -translate-x-1/2 z-20 hidden sm:block">
+                  <div className="absolute left-1/2 transform -translate-x-1/2 z-20 hidden md:block">
                     <motion.div
                       className={`w-12 h-12 rounded-full bg-gradient-to-r ${getTypeColor(milestone.type)} shadow-lg flex items-center justify-center`}
                       whileHover={{ scale: 1.1 }}
@@ -141,10 +143,10 @@ const SnapshotSection: React.FC = () => {
                   </div>
 
                   {/* Content Card */}
-                  <div className={`w-full max-w-md mx-auto sm:mx-0 ${
-                    isLeft 
-                      ? "sm:mr-auto sm:pr-8 lg:pr-16" 
-                      : "sm:ml-auto sm:pl-8 lg:pl-16"
+                  <div className={`w-full max-w-md mx-auto md:mx-0 ${
+                    isLeft
+                      ? "md:mr-auto md:pr-8 lg:pr-16"
+                      : "md:ml-auto md:pl-8 lg:pl-16"
                   }`}>
                     <motion.div
                       className="group relative"
@@ -159,7 +161,7 @@ const SnapshotSection: React.FC = () => {
                         <div className={`absolute inset-0 bg-gradient-to-r ${getTypeColor(milestone.type)} rounded-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-300 blur-xl`} />
                         
                         {/* Mobile Icon */}
-                        <div className="flex items-center gap-3 mb-4 sm:hidden">
+                        <div className="flex items-center gap-3 mb-4 md:hidden">
                           <div className={`w-8 h-8 rounded-full bg-gradient-to-r ${getTypeColor(milestone.type)} flex items-center justify-center`}>
                             {getTypeIcon(milestone.type)}
                           </div>
@@ -169,7 +171,7 @@ const SnapshotSection: React.FC = () => {
                         </div>
 
                         {/* Year Badge - Desktop */}
-                        <div className="hidden sm:block">
+                        <div className="hidden md:block">
                           <motion.span
                             className={`inline-block px-4 py-2 bg-gradient-to-r ${getTypeColor(milestone.type)} rounded-full text-white text-sm font-medium mb-4 shadow-lg`}
                             whileHover={{ scale: 1.05 }}
@@ -211,31 +213,6 @@ const SnapshotSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Call to Action */}
-        <motion.div 
-          className="flex flex-col items-center gap-6 mt-16 sm:mt-20 text-center"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
-            Ready to add the next chapter to this story?
-            <br />
-            Let&apos;s collaborate and create something exceptional.
-          </p>
-          
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Button
-              text="Start a Conversation"
-              variant="secondary"
-              link="/contact" 
-            />
-          </motion.div>
-        </motion.div>
       </div>
     </section>
   );

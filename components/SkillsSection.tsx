@@ -32,26 +32,23 @@ export const SkillsSection: React.FC = () => {
       ],
     },
     {
-      title: "Database Management",
+      title: "Database & CMS",
       images: [
         { src: "/icons/mysql.png", alt: "MySQL" },
         { src: "/icons/postgres.png", alt: "PostgreSQL" },
         { src: "/icons/mongo.png", alt: "MongoDB" },
-      ],
-    },
-    {
-      title: "Content Management",
-      images: [
         { src: "/icons/sanity.webp", alt: "Sanity" },
         { src: "/icons/contentful.jpeg", alt: "Contentful" },
       ],
     },
     {
-      title: "Cloud & DevOps",
+      title: "Cloud, DevOps & AI",
       images: [
         { src: "/icons/aws.png", alt: "AWS" },
         { src: "/icons/docker.png", alt: "Docker" },
         { src: "/icons/cloud.png", alt: "Cloud Services" },
+        { src: "/icons/rekognition.png", alt: "AWS Rekognition" },
+        { src: "/icons/opencv.png", alt: "OpenCV" },
       ],
     },
     {
@@ -61,6 +58,7 @@ export const SkillsSection: React.FC = () => {
         { src: "/icons/github.png", alt: "GitHub" },
         { src: "/icons/jira.png", alt: "Jira" },
         { src: "/icons/confluence.png", alt: "Confluence" },
+        { src: "/icons/agile.png", alt: "Agile" },
       ],
     },
     {
@@ -68,18 +66,6 @@ export const SkillsSection: React.FC = () => {
       images: [
         { src: "/icons/flutter.png", alt: "Flutter" },
         { src: "/icons/android.png", alt: "Android Studio" },
-      ],
-    },
-    {
-      title: "Computer Vision",
-      images: [
-        { src: "/icons/rekognition.png", alt: "AWS Rekognition" },
-        { src: "/icons/opencv.png", alt: "OpenCV" }
-      ],
-    },
-    {
-      title: "Testing & Optimization",
-      images: [
         { src: "/icons/testing.png", alt: "Testing Frameworks" },
         { src: "/icons/responsive.webp", alt: "Responsive Design" },
       ],
@@ -97,27 +83,29 @@ export const SkillsSection: React.FC = () => {
   ];
 
   return (
-    <section className="relative w-full py-16 sm:py-20 lg:py-24 max-w-[100vw]" aria-labelledby="skills-section-title">
+    <section id="skills" className="relative w-full py-16 sm:py-20 lg:py-24 max-w-[100vw] scroll-mt-24" aria-labelledby="skills-section-title">
       {/* Minimal Texture */}
 
       <div className="relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.8 }}
           className="text-center mb-16 sm:mb-20"
         >
-          <h1
+          <h2
             id="skills-section-title"
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-blue-900 to-purple-900 mb-6"
           >
             <TextGeneratedEffect words="The Tools of My Trade." />
-          </h1>
-          <motion.p 
+          </h2>
+          <motion.p
             className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             Behind every successful consultation is a comprehensive toolkit. Here&apos;s a look at the technologies
@@ -128,7 +116,8 @@ export const SkillsSection: React.FC = () => {
         {/* Skills Grid */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.5 }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
         >
@@ -136,33 +125,30 @@ export const SkillsSection: React.FC = () => {
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: Math.min(index * 0.1, 0.5) }}
             >
               <SkillsCard title={skill.title} images={skill.images} />
             </motion.div>
           ))}
         </motion.div>
 
-        {/* Buttons */}
-        <motion.div 
+        {/* CTA */}
+        <motion.div
           className="flex flex-col items-center gap-6 mt-16 sm:mt-20 text-center"
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
         >
           <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
             Curious about how these skills translate into results?
             <br />
-            Let’s collaborate and build something incredible.
+            Let&apos;s collaborate and build something incredible.
           </p>
-          
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Button text="Let's Collaborate" variant="secondary" link="/contact" />
-          </motion.div>
+
+          <Button text="Let's Collaborate" variant="primary" link="/contact" />
         </motion.div>
       </div>
     </section>
