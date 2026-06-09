@@ -4,39 +4,50 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { SparklesIcon } from "@heroicons/react/24/solid";
 import { urlFor } from "@/sanity/lib/image";
 
 export const FeaturedPost: React.FC<{ post: any }> = ({ post }) => {
-  const previewText = post.body?.find((block: any) => block._type === "block")?.children?.[0]?.text || "Click to read more.";
+  const previewText =
+    post.body?.find((block: any) => block._type === "block")?.children?.[0]?.text ||
+    "Click to read more.";
 
   return (
-    <div className="relative rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 bg-white/20 backdrop-blur-sm border border-white/30 group">
-      <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-      
-      <Link href={`/blog/${post.slug.current}`} aria-label={`Read featured post: ${post.title}`}>
+    <Link
+      href={`/blog/${post.slug.current}`}
+      aria-label={`Read featured post: ${post.title}`}
+      className="group block h-full"
+    >
+      <article className="relative h-72 sm:h-80 overflow-hidden rounded-2xl border border-white/10 transition-all duration-300 hover:border-white/25">
         <Image
           src={urlFor(post.mainImage).width(800).height(450).url()}
           alt={post.mainImage.alt || "Featured post image"}
-          className="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-110"
-          width={800}
-          height={450}
+          fill
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end">
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
-            <h2 className="text-xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors duration-300">
-              {post.title}
-            </h2>
-            <p className="text-gray-200 line-clamp-2 text-sm leading-relaxed">{previewText}</p>
-            
-            <div className="flex items-center justify-between mt-3">
-              <span className="text-xs text-cyan-300 font-medium bg-cyan-500/20 px-3 py-1 rounded-full">
-                Featured
-              </span>
-              <div className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></div>
-            </div>
-          </div>
+
+        {/* Readability gradient */}
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent" />
+
+        {/* Featured badge */}
+        <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-pink-primary/30 bg-pink-primary/15 px-3 py-1 text-[11px] font-semibold text-pink-light backdrop-blur-sm">
+          <SparklesIcon className="h-3 w-3" />
+          Featured
+        </span>
+
+        {/* Content */}
+        <div className="absolute inset-x-0 bottom-0 p-6">
+          <h2 className="font-display text-xl sm:text-2xl font-semibold leading-snug text-white transition-colors duration-300 group-hover:text-blue-primary">
+            {post.title}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-400 line-clamp-2">
+            {previewText}
+          </p>
+          <span className="mt-4 inline-block text-sm font-medium text-blue-primary opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+            Read the story →
+          </span>
         </div>
-      </Link>
-    </div>
+      </article>
+    </Link>
   );
 };

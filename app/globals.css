@@ -4,31 +4,130 @@
 
 :root {
   /* Primary Colors */
-  --color-blue-primary: #006edc; /* WCAG AA on white */
-  --color-blue-dark: #003A73; /* WCAG AAA on white */
-  --color-blue-light: #4895ef; /* WCAG AAA on white */
-  --color-pink-primary: #ff6ec7; /* WCAG AA on dark backgrounds */
-  --color-pink-dark: #b40b5c; /* WCAG AAA on white */
-  --color-pink-light: #ffb3d9; /* AA for accents */
+  --color-blue-primary: #6aa5ff;
+  --color-blue-dark: #2f6fde;
+  --color-blue-light: #9cc4ff;
+  --color-pink-primary: #ff7ad9;
+  --color-pink-dark: #d6479f;
+  --color-pink-light: #ffb3d9;
 
   /* Neutral Colors */
-  --color-black: #1a1a1a;
+  --color-black: #07070b;
   --color-white: #ffffff;
   --color-gray-light: #f5f5f5;
-  --color-gray-dark: #676767;
-  --color-gray-darker: #4a4a4a;
+  --color-gray-dark: #a1a1aa;
+  --color-gray-darker: #d4d4d8;
 
-  /* Hero-Specific Colors */
-  --hero-bg-gradient: linear-gradient(180deg, var(--color-blue-dark), var(--color-pink-dark));
-  --hero-card-bg: rgba(245, 245, 245, 0.2); /* Frosted glass effect */
-  --hero-card-border: rgba(255, 255, 255, 0.5);
-  --hero-star-explosion: linear-gradient(45deg, var(--color-blue-primary), var(--color-pink-primary), var(--color-blue-light));
+  /* Gradients */
   --hero-text-gradient: linear-gradient(90deg, var(--color-blue-primary), var(--color-pink-primary));
 }
 
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
 body {
-  font-family: 'Roboto', sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 16px;
-  line-height: 1.5;
-  /* cursor: none; */
+  line-height: 1.6;
+  background-color: #07070b;
+  color: #d4d4d8;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(106, 165, 255, 0.35);
+  color: #ffffff;
+}
+
+/* Slim, theme-matched scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0b12;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a3a;
+  border-radius: 8px;
+  border: 2px solid #0b0b12;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a4f;
+}
+
+@layer components {
+  /* Standard surface card used across sections */
+  .surface-card {
+    @apply bg-white/[0.03] border border-white/10 rounded-2xl shadow-card backdrop-blur-sm transition-colors duration-300;
+  }
+  .surface-card-hover {
+    @apply hover:border-white/20 hover:bg-white/[0.05];
+  }
+
+  /* Brand gradient text — used sparingly for emphasis */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-primary via-[#b58cf2] to-pink-primary;
+  }
+
+  /* Small uppercase section label */
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.25em] text-blue-primary/90;
+  }
+
+  /* Section heading */
+  .section-title {
+    @apply font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white;
+  }
+
+  .section-subtitle {
+    @apply text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed;
+  }
+}
+
+/* Subtle radial glow used behind heroes/headers */
+.bg-aurora {
+  background:
+    radial-gradient(60% 50% at 20% 10%, rgba(106, 165, 255, 0.10) 0%, transparent 70%),
+    radial-gradient(50% 40% at 85% 20%, rgba(255, 122, 217, 0.08) 0%, transparent 70%),
+    radial-gradient(70% 60% at 50% 100%, rgba(89, 70, 178, 0.08) 0%, transparent 70%);
+}
+
+/* Keep long-form (legal / article) text readable on the dark canvas */
+.prose-dark {
+  color: #d4d4d8;
+}
+.prose-dark h1,
+.prose-dark h2,
+.prose-dark h3,
+.prose-dark h4 {
+  color: #ffffff;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+.prose-dark a {
+  color: var(--color-blue-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-dark strong {
+  color: #ffffff;
+}
+.prose-dark code {
+  color: var(--color-pink-light);
+}
+
+/* react-slick dots on dark background */
+.slick-dots li button:before {
+  color: #71717a;
+  opacity: 0.5;
+}
+.slick-dots li.slick-active button:before {
+  color: var(--color-blue-primary);
+  opacity: 1;
+}
+.slick-prev:before,
+.slick-next:before {
+  color: #a1a1aa;
 }

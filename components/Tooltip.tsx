@@ -27,7 +27,7 @@ const Tooltip: React.FC<TooltipProps> = ({
 
   return (
     <motion.div
-      className={`absolute bg-gradient-to-r from-gray-700 to-gray-900 text-gray-100 text-sm font-medium rounded-md shadow-lg px-3 py-1 ${positionClasses[position]} ${className}`}
+      className={`absolute whitespace-nowrap rounded-lg border border-white/10 bg-ink-800 px-3 py-1 text-xs font-medium text-zinc-200 shadow-xl ${positionClasses[position]} ${className}`}
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.9 }}

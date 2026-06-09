@@ -1,203 +1,246 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  useScroll,
+  useReducedMotion,
+} from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRightIcon, CheckIcon, MapPinIcon } from "@heroicons/react/24/outline";
 
-import Button from "@components/Button";
-import { TextGeneratedEffect } from "@components/TextGeneratedEffect";
-// import CustomCursor from "@components/CustomCursor";
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+};
 
 const Hero: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  /* Mouse parallax — transform-only, spring-damped, skipped for
+     reduced-motion users and coarse pointers (the handler never fires
+     on touch since there is no mousemove). */
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const springX = useSpring(mouseX, { stiffness: 50, damping: 20 });
+  const springY = useSpring(mouseY, { stiffness: 50, damping: 20 });
+
+  const chipFarX = useTransform(springX, (v) => v * 24);
+  const chipFarY = useTransform(springY, (v) => v * 18);
+  const chipNearX = useTransform(springX, (v) => v * -16);
+  const chipNearY = useTransform(springY, (v) => v * -12);
+  const portraitX = useTransform(springX, (v) => v * 8);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (prefersReducedMotion || !sectionRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  /* Scroll parallax — the giant type drifts slower than the portrait,
+     giving depth as you scroll away from the hero. */
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const typeY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : 120]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : 48]);
+  const chipsY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : -60]);
+
   return (
     <section
-      className="relative flex items-center justify-center min-h-screen px-4 sm:px-6 lg:px-8 overflow-hidden"
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
+      className="relative flex min-h-screen flex-col overflow-hidden bg-aurora px-4 sm:px-6 lg:px-8"
       aria-label="Hero Section"
     >
-      {/* <CustomCursor /> */}
-      
-      {/* Animated Background Grid */}
-      <motion.div
-        className="absolute inset-0 bg-grid-white/[0.02] bg-grid-small pointer-events-none"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 2 }}
+      {/* Fine grid that fades toward the content */}
+      <div
+        className="absolute inset-0 bg-grid-white/[0.025] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] pointer-events-none"
         aria-hidden="true"
       />
-      
-      {/* Floating Orbs */}
-      <motion.div
-        className="absolute top-20 left-10 w-4 h-4 bg-blue-400/30 rounded-full blur-sm"
-        animate={{
-          y: [0, -20, 0],
-          x: [0, 10, 0],
-          scale: [1, 1.2, 1],
-        }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        aria-hidden="true"
-      />
-      <motion.div
-        className="absolute top-1/3 right-20 w-6 h-6 bg-pink-400/20 rounded-full blur-sm"
-        animate={{
-          y: [0, 15, 0],
-          x: [0, -15, 0],
-          scale: [1, 0.8, 1],
-        }}
-        transition={{
-          duration: 5,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 1,
-        }}
-        aria-hidden="true"
-      />
-      <motion.div
-        className="absolute bottom-1/4 left-1/4 w-3 h-3 bg-purple-400/25 rounded-full blur-sm"
-        animate={{
-          y: [0, -10, 0],
-          x: [0, 20, 0],
-          scale: [1, 1.5, 1],
-        }}
-        transition={{
-          duration: 6,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 2,
-        }}
-        aria-hidden="true"
-      />
-      {/* Beaming Gradient Effect */}
-      <motion.div
-        className="absolute inset-0 flex items-center justify-center z-0 pointer-events-none"
-        initial={{ scale: 0.8, opacity: 0.5 }}
-        animate={{
-          scale: [0.8, 1.2, 0.8],
-          opacity: [0.3, 0.6, 0.3],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        aria-hidden="true"
-      >
-        <div className="w-[400px] h-[400px] md:w-[700px] md:h-[700px] rounded-full bg-gradient-conic from-blue-500 via-purple-500 via-pink-500 to-blue-500 blur-[150px] animate-spin" style={{ animationDuration: '20s' }}></div>
-      </motion.div>
 
-      {/* Secondary Gradient Ring */}
-      <motion.div
-        className="absolute inset-0 flex items-center justify-center z-0 pointer-events-none"
-        initial={{ scale: 1.2, opacity: 0.3 }}
-        animate={{
-          scale: [1.2, 0.9, 1.2],
-          opacity: [0.2, 0.4, 0.2],
-          rotate: [0, 180, 360],
-        }}
-        transition={{
-          duration: 12,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-        aria-hidden="true"
-      >
-        <div className="w-[250px] h-[250px] md:w-[450px] md:h-[450px] rounded-full border border-white/10 bg-gradient-to-r from-transparent via-white/5 to-transparent blur-sm"></div>
-      </motion.div>
-
-      {/* Glass Effect Card */}
-      <motion.div
-        className="relative z-10 w-full max-w-sm sm:max-w-lg md:max-w-4xl lg:max-w-6xl xl:max-w-7xl p-4 sm:p-6 lg:p-8 xl:p-12 bg-white/[0.05] backdrop-blur-xl border border-white/[0.1] rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-12 before:absolute before:inset-0 before:rounded-2xl sm:before:rounded-3xl before:bg-gradient-to-br before:from-white/10 before:via-transparent before:to-transparent before:pointer-events-none"
-        initial={{ opacity: 0, y: 50, scale: 0.9 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 1, ease: "easeOut" }}
-        whileHover={{ 
-          scale: 1.02,
-          transition: { duration: 0.3 }
-        }}
-      >
-        {/* Glowing Border Effect */}
-        <div className="absolute inset-0 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20 blur-xl -z-10"></div>
-        
-        {/* Content Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex-1 text-center lg:text-left relative z-10 order-2 lg:order-1 max-w-none lg:max-w-2xl"
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col pt-28 lg:pt-32">
+        {/* Giant display name — sits behind the portrait */}
+        <motion.h1
+          style={{ y: typeY }}
+          className="relative z-0 select-none text-center font-display font-bold uppercase leading-[0.82] tracking-tight"
         >
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-[var(--blue-primary)] via-purple-500 to-[var(--pink-primary)] drop-shadow-2xl leading-tight">
-            <TextGeneratedEffect words="Hey, I'm Elio! \n I turn Ideas into Strategic Solutions."/>
-          </h1>
-          <motion.p 
-            className="mt-4 sm:mt-6 text-sm sm:text-base lg:text-lg xl:text-xl text-gray-700 backdrop-blur-sm leading-relaxed"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+          <motion.span
+            {...fadeUp}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="block text-[clamp(4rem,16vw,11rem)] text-white"
           >
-            A Technology Consultant at XP3R, bridging the gap between complex technical challenges
-            and strategic business solutions with innovative thinking and proven expertise.
-          </motion.p>
-          <motion.p 
-            className="mt-2 sm:mt-3 text-xs sm:text-sm italic text-gray-600 leading-relaxed"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-          >
-            Empowering organizations to leverage technology strategically, optimize processes,
-            and drive digital transformation with tailored consulting solutions.
-          </motion.p>
-
-          {/* Buttons */}
-          <motion.div 
-            className="flex justify-center lg:justify-start gap-4 sm:gap-6 mt-6 sm:mt-8"
-            initial={{ opacity: 0, y: 20 }}
+            Elio
+          </motion.span>
+          <motion.span
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
+            transition={{ duration: 0.8, delay: 0.25 }}
+            className="text-gradient block text-[clamp(4rem,16vw,11rem)]"
           >
-            <Button
-              text="Work with me!"
-              variant="secondary"
-              link="/contact"/>
-          </motion.div>
-        </motion.div>
-        
-        {/* Image Section */}
+            Gerges
+          </motion.span>
+        </motion.h1>
+
+        {/* Portrait — overlaps the type like a cutout */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="flex-shrink-0 relative order-1 lg:order-2 p-4 sm:p-6 lg:p-8 xl:p-12"
+          style={{ y: portraitY, x: portraitX }}
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 mx-auto -mt-[clamp(3.5rem,13vw,9rem)] w-[min(78vw,420px)]"
         >
-          {/* Floating Ring Around Image */}
-          <motion.div
-            className="absolute inset-2 sm:inset-4 rounded-full border-2 border-gradient-to-r from-blue-400/30 via-purple-400/30 to-pink-400/30"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            aria-hidden="true"
-          />
-          
-          <motion.div
-            whileHover={{ 
-              scale: 1.05,
-              rotate: 2,
-              transition: { duration: 0.3 }
-            }}
-            className="relative w-56 h-64 sm:w-64 sm:h-72 md:w-72 md:h-80 lg:w-80 lg:h-88 xl:w-88 xl:h-96 mx-auto"
-          >
-            <Image 
-              src={"/hero.png"} 
-              alt={"Elio Pic"} 
+          <div className="relative aspect-[1181/1412]">
+            <Image
+              src={"/hero.png"}
+              alt={"Elio Pic"}
               fill
-              sizes="(max-width: 640px) 224px, (max-width: 768px) 256px, (max-width: 1024px) 288px, (max-width: 1280px) 320px, 352px"
-              className="object-contain drop-shadow-2xl rounded-2xl filter brightness-110 contrast-110"
+              sizes="(max-width: 640px) 78vw, 420px"
+              className="object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.6)]"
               priority
             />
-            {/* Glow Effect Behind Image */}
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-pink-500/20 rounded-2xl blur-2xl -z-10 scale-125"></div>
+          </div>
+          {/* Fade the cutout into the canvas */}
+          <div
+            className="pointer-events-none absolute inset-x-0 -bottom-1 h-28 bg-gradient-to-t from-ink-950 via-ink-950/70 to-transparent"
+            aria-hidden="true"
+          />
+        </motion.div>
+
+        {/* Floating chips — desktop only, parallax layers (real facts only) */}
+        <motion.div
+          style={{ y: chipsY }}
+          className="pointer-events-none absolute inset-0 z-20 hidden lg:block"
+          aria-hidden="true"
+        >
+          {/* Availability card — near layer */}
+          <motion.div
+            style={{ x: chipNearX, y: chipNearY }}
+            className="absolute right-[8%] top-[34%]"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.9 }}
+          >
+            <div className="surface-card flex items-center gap-3 px-4 py-3">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold text-white">Open to new projects</p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                  Est. 2021
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Role chip — far layer */}
+          <motion.div
+            style={{ x: chipFarX, y: chipFarY }}
+            className="absolute left-[7%] top-[30%]"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 1.05 }}
+          >
+            <div className="surface-card flex items-center gap-3 px-4 py-3">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-primary to-pink-primary font-display text-xs font-bold text-ink-950">
+                EG
+              </span>
+              <div>
+                <p className="text-xs font-semibold text-white">Technology Consultant</p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                  @ XP3R
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Location chip — far layer */}
+          <motion.div
+            style={{ x: chipFarX, y: chipFarY }}
+            className="absolute bottom-[30%] right-[14%]"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 1.2 }}
+          >
+            <div className="surface-card flex items-center gap-2 px-4 py-2.5">
+              <MapPinIcon className="h-4 w-4 text-pink-primary" />
+              <p className="text-xs font-medium text-zinc-300">Los Angeles, CA</p>
+            </div>
           </motion.div>
         </motion.div>
+
+        {/* Info block — bottom-left on desktop, stacked below on mobile */}
+        <motion.div
+          {...fadeUp}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="relative z-20 mx-auto -mt-6 max-w-md pb-16 text-center lg:absolute lg:bottom-16 lg:left-0 lg:mx-0 lg:mt-0 lg:max-w-sm lg:pb-0 lg:text-left"
+        >
+          <p className="mb-3 inline-flex items-center gap-2.5">
+            <span className="flex h-5 w-5 items-center justify-center rounded-md border border-blue-primary/40 bg-blue-primary/15">
+              <CheckIcon className="h-3 w-3 text-blue-primary" />
+            </span>
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-300">
+              Expert Technology Consultant
+            </span>
+          </p>
+
+          <p className="text-sm leading-relaxed text-zinc-400">
+            A Technology Consultant at XP3R, bridging the gap between complex
+            technical challenges and strategic business solutions with
+            innovative thinking and proven expertise.
+          </p>
+
+          <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row lg:items-start">
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-ink-950 transition-all duration-300 hover:bg-zinc-200 hover:shadow-glow-blue active:scale-[0.98]"
+            >
+              Work with me!
+              <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-zinc-200 transition-colors duration-300 hover:bg-white/[0.07] hover:border-white/25"
+            >
+              Read the blog
+            </Link>
+          </div>
+        </motion.div>
+
+        {/* Secondary line — kept from the original copy, anchored bottom-right on desktop */}
+        <motion.p
+          {...fadeUp}
+          transition={{ duration: 0.8, delay: 0.75 }}
+          className="relative z-20 mx-auto hidden max-w-xs pb-16 text-right text-xs leading-relaxed text-zinc-500 lg:absolute lg:bottom-16 lg:right-0 lg:block lg:pb-0"
+        >
+          Empowering organizations to leverage technology strategically,
+          optimize processes, and drive digital transformation with tailored
+          consulting solutions.
+        </motion.p>
+      </div>
+
+      {/* Scroll hint */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.6, duration: 1 }}
+        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-zinc-600 lg:flex"
+        aria-hidden="true"
+      >
+        <motion.span
+          animate={prefersReducedMotion ? undefined : { y: [0, 6, 0] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          className="h-8 w-px bg-gradient-to-b from-zinc-500 to-transparent"
+        />
       </motion.div>
     </section>
   );

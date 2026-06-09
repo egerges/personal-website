@@ -131,89 +131,93 @@ export default async function BlogPostPage({
   };
 
   return (
-    <main className="w-screen px-4">
+    <main className="w-full px-4 sm:px-6 lg:px-8">
       {/* Inject structured data with dangerouslySetInnerHTML */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <article className="max-w-4xl mx-auto mt-20 mb-12">
-        <div className="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 sm:p-12 shadow-2xl">
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 rounded-3xl blur-xl -z-10"></div>
-          
+      <article className="mx-auto max-w-3xl pt-32 pb-16">
         {/* Header */}
-          <header className="mb-12 text-center">
-          {post.mainImage && (
-            <Image
-              src={urlFor(post.mainImage).width(800).url()}
-              alt={post.title}
-              className="w-full rounded-2xl shadow-2xl mb-8 hover:scale-105 transition-transform duration-300"
-              width={800}
-              height={600}
-            />
-          )}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 mb-6 leading-tight">
-              {post.title}
-            </h1>
-            
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-gray-600">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-blue-400"></div>
-                <span className="text-sm font-medium">
-                  Published on {new Date(post.publishedAt).toLocaleDateString()}
+        <header className="mb-12">
+          {/* Categories */}
+          {post.categories && post.categories.length > 0 && (
+            <div className="mb-5 flex flex-wrap justify-center gap-2">
+              {post.categories.map((cat, idx) => (
+                <span
+                  key={idx}
+                  className="rounded-full border border-blue-primary/30 bg-blue-primary/10 px-3 py-1 text-xs font-medium text-blue-primary"
+                >
+                  {cat.title}
                 </span>
-              </div>
+              ))}
             </div>
-            
-            {/* Author info */}
-            {post.author && (
-              <div className="flex items-center justify-center gap-3 mt-6 p-4 bg-white/20 rounded-2xl backdrop-blur-sm border border-white/10">
-                {post.author.image && (
-                  <Image
-                    src={urlFor(post.author.image).width(40).url()}
-                    alt={post.author.name || "Unknown"}
-                    className="w-10 h-10 rounded-full border-2 border-white/30"
-                    width={40}
-                    height={40}
-                  />
-                )}
-                <div className="text-center">
-                  <p className="text-gray-700 font-medium">
-                    {post.author.name || "Unknown Author"}
-                  </p>
-                  <p className="text-xs text-gray-500">Author</p>
-                </div>
-              </div>
-            )}
+          )}
 
+          <h1 className="text-center font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-white">
+            {post.title}
+          </h1>
+
+          {/* Author + date */}
+          <div className="mt-8 flex items-center justify-center gap-3">
+            {post.author?.image && (
+              <Image
+                src={urlFor(post.author.image).width(40).url()}
+                alt={post.author.name || "Unknown"}
+                className="h-10 w-10 rounded-full border border-white/15"
+                width={40}
+                height={40}
+              />
+            )}
+            <div className="text-left">
+              <p className="text-sm font-medium text-zinc-200">
+                {post.author?.name || "Unknown Author"}
+              </p>
+              <p className="text-xs text-zinc-500">
+                {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </p>
+            </div>
+          </div>
+
+          {post.mainImage && (
+            <div className="mt-10 overflow-hidden rounded-2xl border border-white/10">
+              <Image
+                src={urlFor(post.mainImage).width(1200).url()}
+                alt={post.title}
+                className="w-full object-cover"
+                width={1200}
+                height={675}
+              />
+            </div>
+          )}
         </header>
 
         {/* Main Content */}
-          <section className="prose prose-lg max-w-none mb-12">
-            <div className="bg-white/20 rounded-2xl p-6 sm:p-8 backdrop-blur-sm border border-white/10">
+        <section className="prose-dark mx-auto max-w-none text-base sm:text-lg leading-relaxed">
           <PortableTextRenderer value={post.body} />
-            </div>
         </section>
 
         {/* Google Ads (client component) */}
-          <div className="my-8 space-y-6">
+        <div className="my-10 space-y-6">
           <GoogleAd adSlot="content-top-ad" />
           <GoogleAd adSlot="content-bottom-ad" />
-        </div>
         </div>
       </article>
 
       {/* Related Posts (client component) */}
-      <section className="max-w-7xl mx-auto px-4 mb-12">
-        <div className="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 shadow-2xl">
-          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-purple-500/10 to-pink-500/10 rounded-3xl blur-xl -z-10"></div>
-          
-          <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-purple-500 mb-8 text-center">
+      <section className="mx-auto mb-20 max-w-6xl">
+        <div className="mb-6 flex items-center gap-4">
+          <h2 className="font-display text-xl sm:text-2xl font-semibold text-white">
             Related Posts
           </h2>
-        <RelatedPosts currentTags={post.categories || []} currentPostId={post._id} />
+          <div className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
         </div>
+        <RelatedPosts currentTags={post.categories || []} currentPostId={post._id} />
       </section>
     </main>
   );

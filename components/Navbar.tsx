@@ -3,16 +3,17 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
-
+import { usePathname } from "next/navigation";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 24);
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -20,208 +21,158 @@ export const Navbar: React.FC = () => {
   }, []);
 
   const links = [
+    { href: "/", label: "Home" },
     { href: "/blog", label: "Blog" },
   ];
 
   return (
     <>
-      {/* Floating Navigation Bar */}
       <motion.nav
-        initial={{ opacity: 0, y: -20 }}
+        initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-          isScrolled 
-            ? "py-2" 
-            : "py-4"
-        }`}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="fixed top-0 left-0 w-full z-50"
         aria-label="Main Navigation"
       >
-        {/* Animated background blur container */}
-        <motion.div
-          className={`mx-4 sm:mx-6 lg:mx-8 transition-all duration-500 ${
-            isScrolled
-              ? "bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl"
-              : "bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl shadow-xl"
-          }`}
-          style={{
-            boxShadow: isScrolled 
-              ? "0 8px 32px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.1)"
-              : "0 4px 24px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.05)"
-          }}
-        >
-          {/* Glowing border effect */}
-          <div className="absolute inset-0 rounded-inherit bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 blur-sm -z-10"></div>
-          
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
-        {/* Logo */}
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ duration: 0.2 }}
+        <div className="px-4 pt-4 sm:px-6">
+          {/* Floating pill bar */}
+          <div
+            className={`mx-auto flex h-14 max-w-3xl items-center justify-between rounded-full border pl-2 pr-2 transition-colors duration-500 ${
+              isScrolled
+                ? "border-white/[0.12] bg-ink-900/90 backdrop-blur-xl shadow-[0_8px_32px_-12px_rgba(0,0,0,0.8)]"
+                : "border-white/[0.08] bg-ink-900/60 backdrop-blur-md"
+            }`}
+          >
+            {/* Logo */}
+            <Link
+              href="/"
+              className="group flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-3"
+              aria-label="Navigate to Home"
             >
-              <Link
-                href="/"
-                className="relative group"
-                aria-label="Navigate to Home"
-              >
-                <span className="text-xl sm:text-2xl font-black bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-                  Elio Gerges
-                </span>
-                {/* Hover glow effect */}
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-pink-500/20 blur-lg rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-              </Link>
-            </motion.div>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-blue-primary to-pink-primary font-display text-sm font-bold text-ink-950">
+                EG
+              </span>
+              <span className="font-display text-base font-semibold tracking-tight text-white group-hover:text-zinc-300 transition-colors">
+                Elio Gerges
+              </span>
+            </Link>
 
-        {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-2 lg:space-x-4">
-          {links.map((link) => (
-              <motion.div
-                key={link.label}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Link
-                  href={link.href}
-                  className="relative px-4 py-2 text-gray-700 hover:text-white font-medium transition-all duration-300 rounded-xl hover:bg-gradient-to-r hover:from-blue-500/20 hover:to-purple-500/20 hover:backdrop-blur-sm group"
-                  aria-label={`Navigate to ${link.label}`}
-                >
-                  {link.label}
-                  {/* Underline animation */}
-                  <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-pink-500 group-hover:w-full group-hover:left-0 transition-all duration-300 rounded-full"></span>
-                </Link>
-              </motion.div>
-          ))}
-              
-          {/* Contact Me Button */}
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="ml-4"
-              >
-                <Link
-                  href="/contact"
-                  className="relative px-6 py-2.5 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white rounded-xl font-medium shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group"
-                  aria-label="Navigate to Contact Page"
-                >
-                  {/* Button shine effect */}
-                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
-                  <span className="relative z-10">Contact Me</span>
-                </Link>
-              </motion.div>
+            {/* Desktop Navigation — centered links */}
+            <div className="hidden md:flex items-center gap-1">
+              {links.map((link) => {
+                const isActive =
+                  link.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(link.href);
+                return (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
+                      isActive
+                        ? "text-white"
+                        : "text-zinc-400 hover:text-white hover:bg-white/[0.05]"
+                    }`}
+                    aria-label={`Navigate to ${link.label}`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active"
+                        className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.06]"
+                      />
+                    )}
+                    <span className="relative">{link.label}</span>
+                  </Link>
+                );
+              })}
             </div>
 
-        {/* Mobile Hamburger Menu */}
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              className="md:hidden relative p-2 rounded-xl bg-gradient-to-r from-blue-500/10 to-pink-500/10 backdrop-blur-sm border border-white/10 z-50"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
-            >
-              <AnimatePresence mode="wait">
+            <div className="flex items-center gap-1">
+              {/* CTA */}
+              <Link
+                href="/contact"
+                className="hidden md:inline-flex rounded-full bg-white px-5 py-2 text-sm font-semibold text-ink-950 transition-all duration-300 hover:bg-zinc-200 hover:shadow-glow-blue"
+                aria-label="Navigate to Contact Page"
+              >
+                Contact Me
+              </Link>
+
+              {/* Mobile Hamburger Menu */}
+              <button
+                className="md:hidden rounded-full p-2.5 text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors"
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
+              >
                 {isMenuOpen ? (
-                  <motion.div
-                    key="close"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <XMarkIcon className="w-6 h-6 text-white" />
-                  </motion.div>
+                  <XMarkIcon className="w-6 h-6" />
                 ) : (
-                  <motion.div
-                    key="menu"
-                    initial={{ rotate: 90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Bars3Icon className="w-6 h-6 text-gray-700" />
-                  </motion.div>
+                  <Bars3Icon className="w-6 h-6" />
                 )}
-              </AnimatePresence>
-            </motion.button>
+              </button>
+            </div>
           </div>
-        </motion.div>
+        </div>
       </motion.nav>
 
       {/* Mobile Menu */}
       <AnimatePresence>
         {isMenuOpen && (
           <>
-            {/* Backdrop overlay */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 md:hidden"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden"
               onClick={() => setIsMenuOpen(false)}
             />
-            
-            {/* Mobile menu panel */}
+
             <motion.div
-              initial={{ x: "100%", opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: "100%", opacity: 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-gradient-to-br from-white/95 via-white/90 to-white/85 backdrop-blur-xl border-l border-white/20 shadow-2xl z-50 md:hidden"
-              style={{
-                boxShadow: "-10px 0 50px rgba(0, 0, 0, 0.15)"
-              }}
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed top-0 right-0 h-full w-72 max-w-[85vw] bg-ink-900 border-l border-white/10 z-50 md:hidden"
             >
-              {/* Menu content */}
-              <div className="flex flex-col h-full pt-20 px-8">
-                {/* Navigation links */}
-                <nav className="flex flex-col space-y-6">
+              <div className="flex flex-col h-full pt-24 px-6">
+                <nav className="flex flex-col gap-1">
                   {links.map((link, index) => (
                     <motion.div
                       key={link.label}
-                      initial={{ x: 50, opacity: 0 }}
+                      initial={{ x: 24, opacity: 0 }}
                       animate={{ x: 0, opacity: 1 }}
-                      transition={{ delay: index * 0.1 + 0.2 }}
+                      transition={{ delay: index * 0.06 + 0.15 }}
                     >
                       <Link
                         href={link.href}
-                        className="relative block text-gray-800 hover:text-blue-600 text-xl font-medium transition-all duration-300 group"
+                        className="block rounded-xl px-4 py-3 text-lg font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
                         onClick={() => setIsMenuOpen(false)}
                         aria-label={`Navigate to ${link.label}`}
                       >
-                        <span className="relative z-10">{link.label}</span>
-                        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300 -z-10"></div>
+                        {link.label}
                       </Link>
                     </motion.div>
                   ))}
                 </nav>
-                
-                {/* Contact button */}
+
                 <motion.div
-                  initial={{ y: 50, opacity: 0 }}
+                  initial={{ y: 24, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.4 }}
-                  className="mt-8"
+                  transition={{ delay: 0.3 }}
+                  className="mt-6"
                 >
                   <Link
                     href="/contact"
-                    className="block w-full text-center px-6 py-4 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white rounded-2xl font-medium shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                    className="block w-full rounded-xl bg-white px-5 py-3.5 text-center font-semibold text-ink-950 transition-colors hover:bg-zinc-200"
                     onClick={() => setIsMenuOpen(false)}
                     aria-label="Navigate to Contact Page"
                   >
                     Contact Me
                   </Link>
                 </motion.div>
-                
-                {/* Decorative elements */}
-                <div className="flex-1 flex items-end justify-center pb-8">
-                  <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-pink-500 rounded-full opacity-30"></div>
+
+                <div className="flex-1 flex items-end justify-center pb-10">
+                  <div className="h-px w-16 bg-gradient-to-r from-blue-primary/50 to-pink-primary/50" />
                 </div>
-              </div>
-              
-              {/* Decorative background pattern */}
-              <div className="absolute inset-0 opacity-5">
-                <div className="absolute top-20 right-8 w-32 h-32 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full blur-3xl"></div>
-                <div className="absolute bottom-20 left-8 w-24 h-24 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full blur-2xl"></div>
               </div>
             </motion.div>
           </>

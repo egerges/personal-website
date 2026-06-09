@@ -3,7 +3,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-import { TextGeneratedEffect } from "@components/TextGeneratedEffect";
 import Button from "@components/Button";
 import { SkillsCard } from "@components/SkillsCard";
 
@@ -97,72 +96,56 @@ export const SkillsSection: React.FC = () => {
   ];
 
   return (
-    <section className="relative w-full py-16 sm:py-20 lg:py-24 max-w-[100vw]" aria-labelledby="skills-section-title">
-      {/* Minimal Texture */}
-
-      <div className="relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative w-full py-14 sm:py-16 lg:py-20 max-w-[100vw]" aria-labelledby="skills-section-title">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 sm:mb-20"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-10 sm:mb-14"
         >
-          <h1
-            id="skills-section-title"
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-blue-900 to-purple-900 mb-6"
-          >
-            <TextGeneratedEffect words="The Tools of My Trade." />
-          </h1>
-          <motion.p 
-            className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          >
+          <p className="eyebrow mb-4">Skills &amp; Stack</p>
+          <h2 id="skills-section-title" className="section-title">
+            The Tools of My <span className="text-gradient">Trade</span>.
+          </h2>
+          <p className="section-subtitle mt-5 max-w-3xl">
             Behind every successful consultation is a comprehensive toolkit. Here&apos;s a look at the technologies
             and methodologies I leverage to deliver strategic, impactful solutions for my clients.
-          </motion.p>
+          </p>
         </motion.div>
 
         {/* Skills Grid */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {skills.map((skill, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
             >
               <SkillsCard title={skill.title} images={skill.images} />
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
         {/* Buttons */}
-        <motion.div 
-          className="flex flex-col items-center gap-6 mt-16 sm:mt-20 text-center"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
+        <motion.div
+          className="flex flex-col items-center gap-6 mt-12 sm:mt-14 text-center"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
         >
-          <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
+          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
             Curious about how these skills translate into results?
             <br />
             Let’s collaborate and build something incredible.
           </p>
-          
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Button text="Let's Collaborate" variant="secondary" link="/contact" />
-          </motion.div>
+
+          <Button text="Let's Collaborate" variant="secondary" link="/contact" />
         </motion.div>
       </div>
     </section>

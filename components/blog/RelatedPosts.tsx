@@ -64,8 +64,8 @@ export const RelatedPosts: React.FC<{
 
   if (!relatedPosts.length) {
     return (
-      <section className="mt-12 text-center">
-        <p className="text-gray-600">No related posts found.</p>
+      <section className="mt-6 text-center">
+        <p className="text-zinc-500">No related posts found.</p>
       </section>
     );
   }
