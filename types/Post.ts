@@ -9,6 +9,7 @@ interface Post {
     name?: string;
     image?: any;
   };
+  categories?: { title: string }[];
   body?: any[];
 }
 

@@ -10,15 +10,55 @@ export const PortableTextRenderer: React.FC<{ value: any }> = ({ value }) => {
       value={value}
       components={{
         block: {
-          h1: ({ children }) => <h1 className="text-3xl font-bold mt-8">{children}</h1>,
-          h2: ({ children }) => <h2 className="text-2xl font-semibold mt-6">{children}</h2>,
-          h3: ({ children }) => <h3 className="text-xl font-semibold mt-6">{children}</h3>,
-          h4: ({ children }) => <h4 className="text-lg font-semibold mt-6">{children}</h4>,
-          p: ({ children }) => <p className="mt-4">{children}</p>,
+          h1: ({ children }) => (
+            <h1 className="mt-12 font-display text-3xl font-bold text-white">{children}</h1>
+          ),
+          h2: ({ children }) => (
+            <h2 className="mt-10 font-display text-2xl font-semibold text-white">{children}</h2>
+          ),
+          h3: ({ children }) => (
+            <h3 className="mt-8 font-display text-xl font-semibold text-white">{children}</h3>
+          ),
+          h4: ({ children }) => (
+            <h4 className="mt-8 font-display text-lg font-semibold text-white">{children}</h4>
+          ),
+          p: ({ children }) => (
+            <p className="mt-5 leading-relaxed text-zinc-300">{children}</p>
+          ),
+          blockquote: ({ children }) => (
+            <blockquote className="mt-6 border-l-2 border-blue-primary/60 pl-5 italic text-zinc-400">
+              {children}
+            </blockquote>
+          ),
         },
         list: {
-          bullet: ({ children }) => <ul className="list-disc ml-5 mt-2">{children}</ul>,
-          number: ({ children }) => <ol className="list-decimal ml-5 mt-2">{children}</ol>,
+          bullet: ({ children }) => (
+            <ul className="ml-5 mt-4 list-disc space-y-2 text-zinc-300 marker:text-blue-primary">
+              {children}
+            </ul>
+          ),
+          number: ({ children }) => (
+            <ol className="ml-5 mt-4 list-decimal space-y-2 text-zinc-300 marker:text-blue-primary">
+              {children}
+            </ol>
+          ),
+        },
+        marks: {
+          link: ({ children, value }) => (
+            <a
+              href={value?.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-primary underline underline-offset-4 transition-colors hover:text-blue-light"
+            >
+              {children}
+            </a>
+          ),
+          code: ({ children }) => (
+            <code className="rounded-md border border-white/10 bg-white/[0.06] px-1.5 py-0.5 font-mono text-sm text-pink-light">
+              {children}
+            </code>
+          ),
         },
         types: {
           code: ({ value }) => {
@@ -27,23 +67,25 @@ export const PortableTextRenderer: React.FC<{ value: any }> = ({ value }) => {
             const { code, language = "javascript", filename } = value;
 
             return (
-              <div className="my-6">
-                {filename && (
-                  <div className="bg-gray-100 px-2 py-1 text-sm text-gray-700 font-medium rounded-t-md">
-                    {filename}
-                  </div>
-                )}
-                <pre className="bg-gray-800 text-white p-4 rounded-b-md rounded-t-md overflow-auto">
-                  <code className={`language-${language}`}>
-                    {code}
-                  </code>
+              <div className="my-8 overflow-hidden rounded-xl border border-white/10">
+                <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.04] px-4 py-2">
+                  <span className="font-mono text-xs text-zinc-400">
+                    {filename || language}
+                  </span>
+                  <span className="flex gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+                  </span>
+                </div>
+                <pre className="overflow-auto bg-ink-900 p-5 font-mono text-sm leading-relaxed text-zinc-200">
+                  <code className={`language-${language}`}>{code}</code>
                 </pre>
               </div>
             );
           },
         },
-      }
-    }
+      }}
     />
   );
 };

@@ -2,14 +2,13 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { 
-  BriefcaseIcon, 
-  AcademicCapIcon, 
+import {
+  BriefcaseIcon,
+  AcademicCapIcon,
   TrophyIcon,
-  StarIcon 
+  StarIcon,
 } from "@heroicons/react/24/solid";
 
-import { TextGeneratedEffect } from "@components/TextGeneratedEffect";
 import Button from "@components/Button";
 
 const SnapshotSection: React.FC = () => {
@@ -36,7 +35,7 @@ const SnapshotSection: React.FC = () => {
       status: "completed"
     },
     {
-      year: "2022", 
+      year: "2022",
       title: "University Innovation Fellow at Stanford University",
       description: "Fostered innovation and entrepreneurship.",
       type: "achievement",
@@ -44,7 +43,7 @@ const SnapshotSection: React.FC = () => {
     },
     {
       year: "2021-2023",
-      title: "Frontend Developer at BitsProof", 
+      title: "Frontend Developer at BitsProof",
       description: "Enhanced user interface designs and optimized task completion speeds.",
       type: "work",
       status: "completed"
@@ -58,183 +57,122 @@ const SnapshotSection: React.FC = () => {
     },
   ];
 
-  const getTypeColor = (type: string) => {
-    switch (type) {
-      case "work":
-        return "from-blue-600 to-blue-400";
-      case "education":
-        return "from-purple-600 to-purple-400";
-      case "achievement":
-        return "from-emerald-600 to-emerald-400";
-      default:
-        return "from-gray-600 to-gray-400";
-    }
-  };
-
-  const getTypeIcon = (type: string) => {
-    const iconClass = "w-4 h-4 text-white";
-    switch (type) {
-      case "work":
-        return <BriefcaseIcon className={iconClass} />;
-      case "education":
-        return <AcademicCapIcon className={iconClass} />;
-      case "achievement":
-        return <TrophyIcon className={iconClass} />;
-      default:
-        return <StarIcon className={iconClass} />;
-    }
+  const typeStyles: Record<
+    string,
+    { icon: React.ReactNode; accent: string; label: string }
+  > = {
+    work: {
+      icon: <BriefcaseIcon className="w-3.5 h-3.5" />,
+      accent: "text-blue-primary border-blue-primary/30 bg-blue-primary/10",
+      label: "Work",
+    },
+    education: {
+      icon: <AcademicCapIcon className="w-3.5 h-3.5" />,
+      accent: "text-violet-300 border-violet-400/30 bg-violet-400/10",
+      label: "Education",
+    },
+    achievement: {
+      icon: <TrophyIcon className="w-3.5 h-3.5" />,
+      accent: "text-amber-300 border-amber-400/30 bg-amber-400/10",
+      label: "Achievement",
+    },
+    default: {
+      icon: <StarIcon className="w-3.5 h-3.5" />,
+      accent: "text-zinc-300 border-white/20 bg-white/5",
+      label: "Milestone",
+    },
   };
 
   return (
-    <section className="relative w-full py-16 sm:py-20 lg:py-24">
-      {/* Subtle Texture */}
-
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative w-full py-14 sm:py-16 lg:py-20">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 sm:mb-20"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-10 sm:mb-14"
         >
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-blue-900 to-purple-900 mb-6">
-            <TextGeneratedEffect words="Professional Journey"/>
-          </h1>
-          <motion.p 
-            className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-          >
+          <p className="eyebrow mb-4">Career Timeline</p>
+          <h2 className="section-title">Professional Journey</h2>
+          <p className="section-subtitle mt-5">
             A timeline of growth, innovation, and professional excellence
-          </motion.p>
+          </p>
         </motion.div>
 
-        {/* Timeline Container */}
-        <div className="relative">
-          {/* Central Timeline Line */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 w-px bg-gradient-to-b from-blue-300 via-purple-300 to-blue-300 h-full hidden sm:block" />
-
-          {/* Milestones */}
-          <div className="space-y-12 sm:space-y-16">
-            {milestones.map((milestone, index) => {
-              const isLeft = index % 2 === 0;
-              
-              return (
-                <motion.div
-                  key={index}
-                  className="relative flex items-center justify-center"
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
+        {/* Timeline */}
+        <ol className="relative border-l border-white/10 ml-3 sm:ml-6 space-y-6">
+          {milestones.map((milestone, index) => {
+            const style = typeStyles[milestone.type] || typeStyles.default;
+            return (
+              <motion.li
+                key={index}
+                className="relative pl-8 sm:pl-12"
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
+              >
+                {/* Node */}
+                <span
+                  className={`absolute -left-[15px] top-1 flex h-[30px] w-[30px] items-center justify-center rounded-full border bg-ink-950 ${style.accent}`}
                 >
-                  {/* Timeline Node */}
-                  <div className="absolute left-1/2 transform -translate-x-1/2 z-20 hidden sm:block">
-                    <motion.div
-                      className={`w-12 h-12 rounded-full bg-gradient-to-r ${getTypeColor(milestone.type)} shadow-lg flex items-center justify-center`}
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.3 }}
+                  {style.icon}
+                </span>
+
+                <div className="surface-card surface-card-hover p-6 sm:p-7 group">
+                  <div className="flex flex-wrap items-center gap-3 mb-3">
+                    <span className="font-mono text-xs text-zinc-500 tracking-wider">
+                      {milestone.year}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${style.accent}`}
                     >
-                      {getTypeIcon(milestone.type)}
-                    </motion.div>
+                      {style.label}
+                    </span>
+                    {milestone.status === "active" && (
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
+                        <span className="relative flex h-1.5 w-1.5">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        </span>
+                        Current
+                      </span>
+                    )}
                   </div>
 
-                  {/* Content Card */}
-                  <div className={`w-full max-w-md mx-auto sm:mx-0 ${
-                    isLeft 
-                      ? "sm:mr-auto sm:pr-8 lg:pr-16" 
-                      : "sm:ml-auto sm:pl-8 lg:pl-16"
-                  }`}>
-                    <motion.div
-                      className="group relative"
-                      whileHover={{ 
-                        y: -5,
-                        transition: { duration: 0.3 }
-                      }}
-                    >
-                      {/* Card Background */}
-                      <div className="relative bg-white/70 backdrop-blur-sm border border-white/50 rounded-2xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition-all duration-300">
-                        {/* Gradient Border Effect */}
-                        <div className={`absolute inset-0 bg-gradient-to-r ${getTypeColor(milestone.type)} rounded-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-300 blur-xl`} />
-                        
-                        {/* Mobile Icon */}
-                        <div className="flex items-center gap-3 mb-4 sm:hidden">
-                          <div className={`w-8 h-8 rounded-full bg-gradient-to-r ${getTypeColor(milestone.type)} flex items-center justify-center`}>
-                            {getTypeIcon(milestone.type)}
-                          </div>
-                          <span className={`px-3 py-1 bg-gradient-to-r ${getTypeColor(milestone.type)} rounded-full text-white text-sm font-medium`}>
-                            {milestone.year}
-                          </span>
-                        </div>
-
-                        {/* Year Badge - Desktop */}
-                        <div className="hidden sm:block">
-                          <motion.span
-                            className={`inline-block px-4 py-2 bg-gradient-to-r ${getTypeColor(milestone.type)} rounded-full text-white text-sm font-medium mb-4 shadow-lg`}
-                            whileHover={{ scale: 1.05 }}
-                          >
-                            {milestone.year}
-                          </motion.span>
-                        </div>
-
-                        {/* Title */}
-                        <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 leading-tight">
-                          {milestone.title}
-                        </h3>
-
-                        {/* Description */}
-                        <p className="text-slate-600 leading-relaxed mb-4">
-                          {milestone.description}
-                        </p>
-
-                        {/* Status Indicator */}
-                        <div className="flex items-center gap-2">
-                          <div className={`w-2 h-2 rounded-full ${
-                            milestone.status === "active" 
-                              ? "bg-emerald-400 shadow-lg shadow-emerald-400/50 animate-pulse" 
-                              : "bg-slate-300"
-                          }`} />
-                          <span className="text-sm text-slate-500 capitalize font-medium">
-                            {milestone.status}
-                          </span>
-                        </div>
-
-                        {/* Subtle Inner Glow */}
-                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent rounded-2xl pointer-events-none" />
-                      </div>
-                    </motion.div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
+                  <h3 className="font-display text-lg sm:text-xl font-semibold text-white leading-snug">
+                    {milestone.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+                    {milestone.description}
+                  </p>
+                </div>
+              </motion.li>
+            );
+          })}
+        </ol>
 
         {/* Call to Action */}
-        <motion.div 
-          className="flex flex-col items-center gap-6 mt-16 sm:mt-20 text-center"
-          initial={{ opacity: 0, y: 30 }}
+        <motion.div
+          className="flex flex-col items-center gap-6 mt-12 sm:mt-14 text-center"
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
         >
-          <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
+          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
             Ready to add the next chapter to this story?
             <br />
             Let&apos;s collaborate and create something exceptional.
           </p>
-          
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Button
-              text="Start a Conversation"
-              variant="secondary"
-              link="/contact" 
-            />
-          </motion.div>
+
+          <Button
+            text="Start a Conversation"
+            variant="secondary"
+            link="/contact"
+          />
         </motion.div>
       </div>
     </section>

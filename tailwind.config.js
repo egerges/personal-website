@@ -1,8 +1,5 @@
-const defaultTheme = require("tailwindcss/defaultTheme");
-
 const svgToDataUri = require("mini-svg-data-uri");
 
-const colors = require("tailwindcss/colors");
 const {
   default: flattenColorPalette,
 } = require("tailwindcss/lib/util/flattenColorPalette");
@@ -17,27 +14,34 @@ module.exports = {
   darkMode: "class",
   theme: {
     extend: {
-      backdropBlur: {
-        lg: "20px",
+      fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
       },
       colors: {
-        "blue-primary": "#4895ef",
-        "blue-dark": "#003A73",
-        "pink-primary": "#ff6ec7",
-        "pink-dark": "#b40b5c",
+        // Canvas + surfaces
+        ink: {
+          950: "#07070b",
+          900: "#0b0b12",
+          800: "#12121c",
+          700: "#1a1a28",
+        },
+        // Brand accents (refined blue → pink)
+        "blue-primary": "#6aa5ff",
+        "blue-dark": "#2f6fde",
+        "pink-primary": "#ff7ad9",
+        "pink-dark": "#d6479f",
         "pink-light": "#ffb3d9",
         "gray-light": "#f5f5f5",
         "gray-dark": "#4a4a4a",
-        gray: {
-          50: "#f9fafb",
-          800: "#1f2937",
-          900: "#111827",
-        },
       },
       animation: {
         pulse: "pulse 1.5s infinite",
         scroll:
           "scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite",
+        "fade-up": "fade-up 0.7s ease-out both",
+        shimmer: "shimmer 2.5s linear infinite",
       },
       keyframes: {
         pulse: {
@@ -49,6 +53,19 @@ module.exports = {
             transform: "translate(calc(-50% - 0.5rem))",
           },
         },
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(16px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        shimmer: {
+          from: { backgroundPosition: "200% 0" },
+          to: { backgroundPosition: "-200% 0" },
+        },
+      },
+      boxShadow: {
+        "glow-blue": "0 0 40px -12px rgba(106, 165, 255, 0.45)",
+        "glow-pink": "0 0 40px -12px rgba(255, 122, 217, 0.4)",
+        card: "0 1px 0 0 rgba(255,255,255,0.04) inset, 0 8px 32px -12px rgba(0,0,0,0.6)",
       },
     },
   },

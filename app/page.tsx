@@ -5,7 +5,7 @@ import { SkillsSection } from "@components/SkillsSection";
 
 export default function Home() {
   return (
-    <main className="mt-20 md:mt-0">
+    <main>
       <Hero />
       <SnapshotSection />
       <FeatureSection />
@@ -13,4 +13,3 @@ export default function Home() {
     </main>
   );
 }
-

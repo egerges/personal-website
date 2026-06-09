@@ -4,34 +4,34 @@ import React from "react";
 import { motion } from 'framer-motion';
 
 export default function Loading() {
-    return (
-      <section className="min-h-screen flex items-center justify-center">
+  return (
+    <section className="min-h-[40vh] flex flex-col items-center justify-center gap-5">
+      <div className="relative h-14 w-14">
+        {/* Spinning gradient ring */}
         <motion.div
-          className="relative w-32 h-32"
-          animate={{
-            rotateZ: [0, 360],
+          className="absolute inset-0 rounded-full"
+          style={{
+            background:
+              "conic-gradient(from 0deg, transparent 10%, var(--color-blue-primary), var(--color-pink-primary))",
+            WebkitMask:
+              "radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 3px))",
+            mask: "radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 3px))",
           }}
-          transition={{ 
-            duration: 1,
-            repeat: Infinity,
-            ease: "linear"
-          }}
-        >
-          {/* Core orb structure */}
-          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-600/80 to-cyan-400/80 backdrop-blur-xl"></div>
-          
-          {/* Inner glow layer */}
-          <div className="absolute inset-2 rounded-full bg-gradient-to-tr from-purple-400/40 to-cyan-300/40 blur-sm"></div>
-          
-          {/* Center highlight */}
-          <div className="absolute inset-4 rounded-full bg-gradient-to-br from-white/10 to-transparent"></div>
-          
-          {/* Outer glow effect */}
-          <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-purple-500/20 to-cyan-400/20 blur-xl"></div>
-          
-          {/* Glass effect overlay */}
-          <div className="absolute inset-0 rounded-full bg-gradient-to-b from-transparent via-white/5 to-transparent backdrop-blur-sm"></div>
-        </motion.div>
-      </section>
-    );
+          animate={{ rotate: 360 }}
+          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+        />
+        {/* Center dot */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <motion.span
+            className="h-1.5 w-1.5 rounded-full bg-white"
+            animate={{ opacity: [0.3, 1, 0.3] }}
+            transition={{ duration: 1.2, repeat: Infinity }}
+          />
+        </div>
+      </div>
+      <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-zinc-600">
+        Loading
+      </span>
+    </section>
+  );
 }

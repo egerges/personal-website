@@ -3,7 +3,12 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { ArrowTopRightOnSquareIcon, CodeBracketIcon, EyeIcon } from "@heroicons/react/24/outline";
+import {
+  ArrowTopRightOnSquareIcon,
+  CodeBracketIcon,
+  EyeIcon,
+  ChevronDownIcon,
+} from "@heroicons/react/24/outline";
 
 interface ExpandableCardProps {
   title: string;
@@ -21,6 +26,8 @@ interface ExpandableCardProps {
   };
 }
 
+const VISIBLE_TECH_COUNT = 4;
+
 export const ExpandableCard: React.FC<ExpandableCardProps> = ({
   title,
   shortDescription,
@@ -33,337 +40,156 @@ export const ExpandableCard: React.FC<ExpandableCardProps> = ({
   links
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
 
-  const statusColors = {
-    completed: "from-emerald-400 to-cyan-400",
-    "in-progress": "from-blue-400 to-cyan-400",
-    concept: "from-purple-400 to-pink-400"
+  const statusStyles = {
+    completed: "text-emerald-300 border-emerald-400/30 bg-emerald-400/10",
+    "in-progress": "text-blue-primary border-blue-primary/30 bg-blue-primary/10",
+    concept: "text-pink-light border-pink-primary/30 bg-pink-primary/10",
   };
 
   const statusLabels = {
-    completed: "OPERATIONAL",
-    "in-progress": "DEVELOPING",
-    concept: "PROTOTYPE"
+    completed: "Shipped",
+    "in-progress": "In progress",
+    concept: "Concept",
   };
 
-  const statusGlow = {
-    completed: "rgba(16, 185, 129, 0.5)",
-    "in-progress": "rgba(59, 130, 246, 0.5)",
-    concept: "rgba(168, 85, 247, 0.5)"
-  };
+  const visibleTech = isExpanded
+    ? technologies
+    : technologies.slice(0, VISIBLE_TECH_COUNT);
+  const hiddenTechCount = technologies.length - VISIBLE_TECH_COUNT;
 
   return (
-    <motion.div
-      className="relative group cursor-pointer overflow-hidden"
-      onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
-      onFocus={() => setIsHovered(true)}
-      onBlur={() => setIsHovered(false)}
-      tabIndex={0}
-      role="button"
-      aria-label={`Expand ${title} project details`}
-      onClick={() => setIsExpanded(!isExpanded)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          setIsExpanded(!isExpanded);
-        }
-      }}
-      whileHover={{ 
-        scale: 1.02,
-        rotateX: 2,
-        transition: { duration: 0.4, ease: "easeOut" }
-      }}
-      style={{
-        transformStyle: "preserve-3d",
-      }}
+    <motion.article
+      className="group relative flex h-full flex-col surface-card surface-card-hover overflow-hidden"
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
     >
-      {/* Futuristic Container */}
-      <div className="relative bg-slate-900/20 rounded-3xl overflow-hidden border border-slate-200/10">
-        {/* Animated Tech Background */}
-        <motion.div
-          className="absolute inset-0"
-          animate={{
-            background: isHovered ? [
-              "linear-gradient(45deg, rgba(0, 212, 255, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%)",
-              "linear-gradient(45deg, rgba(139, 92, 246, 0.05) 0%, rgba(6, 254, 250, 0.05) 100%)",
-              "linear-gradient(45deg, rgba(6, 254, 250, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%)"
-            ] : "linear-gradient(45deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.02) 100%)"
-          }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+      {/* Image */}
+      <div className="relative h-44 md:h-48 overflow-hidden">
+        <Image
+          src={image}
+          alt={title}
+          fill
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/30 to-transparent" />
 
-        {/* Main Content */}
-        <div className="relative z-10 bg-white/80 backdrop-blur-xl rounded-3xl">
-          {/* Image Section with Holographic Effect */}
-          <div className="relative h-48 md:h-56 overflow-hidden rounded-t-3xl">
-            <Image
-              src={image}
-              alt={title}
-              fill
-              className="object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
-            />
-            
-            {/* Holographic Overlay */}
-            <motion.div
-              className="absolute inset-0"
-              style={{
-                background: `
-                  linear-gradient(45deg, 
-                    rgba(0, 212, 255, 0.1) 0%, 
-                    transparent 50%, 
-                    rgba(139, 92, 246, 0.1) 100%
-                  )
-                `,
-              }}
-              animate={{
-                opacity: isHovered ? [0.3, 0.7, 0.3] : 0.2,
-              }}
-              transition={{ duration: 2, repeat: Infinity }}
-            />
+        {/* Status badge */}
+        <span
+          className={`absolute top-4 right-4 rounded-full border px-3 py-1 text-[11px] font-medium ${statusStyles[status]}`}
+        >
+          {statusLabels[status]}
+        </span>
 
-            {/* Scanning Line Effect */}
-            <motion.div
-              className="absolute inset-0 overflow-hidden"
-              style={{ pointerEvents: "none" }}
+        {/* Category & year */}
+        <div className="absolute bottom-4 left-4 flex items-center gap-2 font-mono text-xs text-zinc-300">
+          <span className="rounded-md bg-black/50 border border-white/10 px-2.5 py-1 backdrop-blur-sm">
+            {category}
+          </span>
+          <span className="rounded-md bg-black/50 border border-white/10 px-2.5 py-1 backdrop-blur-sm">
+            {year}
+          </span>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="flex flex-1 flex-col gap-4 p-6">
+        <h3 className="font-display text-lg sm:text-xl font-semibold text-white leading-snug">
+          {title}
+        </h3>
+
+        <p className="text-sm text-zinc-400 leading-relaxed">
+          {shortDescription}
+        </p>
+
+        {/* Tech stack — always visible so visitors can scan it at a glance */}
+        <div className="flex flex-wrap gap-2">
+          {visibleTech.map((tech, index) => (
+            <span
+              key={index}
+              className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-zinc-300 transition-colors hover:border-blue-primary/40 hover:text-white"
             >
-              <motion.div
-                className="absolute w-full h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent blur-sm"
-                animate={{
-                  y: isHovered ? [-10, 240, -10] : -10,
-                  opacity: isHovered ? [0, 1, 0] : 0,
-                }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              />
-            </motion.div>
-            
-            {/* Futuristic Status Badge */}
-            <div className="absolute top-4 right-4">
-              <motion.div
-                className={`px-4 py-2 rounded-xl text-xs font-mono font-bold text-white bg-gradient-to-r ${statusColors[status]} backdrop-blur-sm border border-white/20`}
-                animate={{
-                  scale: isHovered ? [1, 1.05, 1] : 1,
-                  boxShadow: isHovered ? 
-                    `0 0 20px ${statusGlow[status]}, 0 0 40px ${statusGlow[status]}30` : 
-                    "0 4px 15px rgba(0, 0, 0, 0.1)"
-                }}
-                transition={{ duration: 1.5, repeat: Infinity }}
-              >
-                {statusLabels[status]}
-              </motion.div>
-            </div>
-
-            {/* Tech Category & Year */}
-            <div className="absolute bottom-4 left-4">
-              <motion.div
-                className="flex items-center gap-2 text-white font-mono text-sm backdrop-blur-sm bg-black/30 px-3 py-1 rounded-lg border border-cyan-400/30"
-                animate={{
-                  borderColor: isHovered ? "rgba(6, 254, 250, 0.6)" : "rgba(6, 254, 250, 0.3)",
-                  boxShadow: isHovered ? "0 0 15px rgba(6, 254, 250, 0.3)" : "none"
-                }}
-                transition={{ duration: 0.3 }}
-              >
-                <motion.div
-                  className="w-2 h-2 rounded-full bg-cyan-400"
-                  animate={{
-                    scale: [1, 1.3, 1],
-                    opacity: [0.7, 1, 0.7],
-                  }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
-                <span>{category}</span>
-                <span className="text-cyan-300">•</span>
-                <span>{year}</span>
-              </motion.div>
-            </div>
-          </div>
-
-          {/* Content Section */}
-          <div className="p-6 space-y-4">
-            {/* Futuristic Title */}
-            <motion.h3
-              className="text-xl font-bold bg-gradient-to-r from-slate-800 via-blue-600 to-purple-600 bg-clip-text text-transparent"
-              animate={{
-                textShadow: isHovered ? 
-                  "0 0 20px rgba(0, 212, 255, 0.3)" : 
-                  "none"
-              }}
-              transition={{ duration: 0.3 }}
+              {tech}
+            </span>
+          ))}
+          {!isExpanded && hiddenTechCount > 0 && (
+            <button
+              onClick={() => setIsExpanded(true)}
+              className="rounded-full border border-dashed border-white/15 px-3 py-1 text-xs text-zinc-500 transition-colors hover:border-blue-primary/40 hover:text-white"
+              aria-label={`Show ${hiddenTechCount} more technologies`}
             >
-              {title}
-            </motion.h3>
-
-            {/* Short Description */}
-            <motion.p
-              className="text-slate-600 text-sm leading-relaxed"
-              animate={{
-                opacity: isExpanded ? 0.7 : 1,
-              }}
-              transition={{ duration: 0.3 }}
-            >
-              {shortDescription}
-            </motion.p>
-
-            {/* Expandable Content */}
-            <AnimatePresence>
-              {(isExpanded || isHovered) && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.4, ease: "easeInOut" }}
-                  className="overflow-hidden space-y-4"
-                >
-                  {/* Full Description */}
-                  <motion.p
-                    className="text-slate-700 text-sm leading-relaxed"
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: 20, opacity: 0 }}
-                    transition={{ delay: 0.1 }}
-                  >
-                    {fullDescription}
-                  </motion.p>
-
-                  {/* Futuristic Tech Stack */}
-                  <motion.div
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: 20, opacity: 0 }}
-                    transition={{ delay: 0.2 }}
-                  >
-                    <h4 className="text-xs font-mono font-semibold text-cyan-600 uppercase tracking-wider mb-3 flex items-center gap-2">
-                      <motion.div
-                        className="w-2 h-2 rounded-full bg-cyan-400"
-                        animate={{
-                          scale: [1, 1.2, 1],
-                          opacity: [0.7, 1, 0.7],
-                        }}
-                        transition={{ duration: 1.5, repeat: Infinity }}
-                      />
-                      Tech Stack
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {technologies.map((tech, index) => (
-                        <motion.span
-                          key={index}
-                          className="px-3 py-1 bg-gradient-to-r from-slate-100 to-blue-50 text-slate-700 text-xs rounded-full border border-cyan-200/50 font-mono"
-                          whileHover={{ 
-                            scale: 1.05,
-                            borderColor: "rgba(6, 254, 250, 0.5)",
-                            boxShadow: "0 0 10px rgba(6, 254, 250, 0.2)"
-                          }}
-                          transition={{ duration: 0.2 }}
-                        >
-                          {tech}
-                        </motion.span>
-                      ))}
-                    </div>
-                  </motion.div>
-
-                  {/* Futuristic Action Buttons */}
-                  {links && (
-                    <motion.div
-                      className="flex gap-3"
-                      initial={{ y: 20, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: 20, opacity: 0 }}
-                      transition={{ delay: 0.3 }}
-                    >
-                      {links.demo && (
-                        <motion.a
-                          href={links.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-xs rounded-xl font-mono font-medium border border-cyan-400/50 backdrop-blur-sm"
-                          whileHover={{ 
-                            scale: 1.05,
-                            boxShadow: "0 0 20px rgba(59, 130, 246, 0.5)"
-                          }}
-                          whileTap={{ scale: 0.95 }}
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <EyeIcon className="w-3 h-3" />
-                          DEMO
-                        </motion.a>
-                      )}
-                      {links.github && (
-                        <motion.a
-                          href={links.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-slate-700 to-slate-900 text-white text-xs rounded-xl font-mono font-medium border border-slate-500/50 backdrop-blur-sm"
-                          whileHover={{ 
-                            scale: 1.05,
-                            boxShadow: "0 0 20px rgba(71, 85, 105, 0.5)"
-                          }}
-                          whileTap={{ scale: 0.95 }}
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <CodeBracketIcon className="w-3 h-3" />
-                          CODE
-                        </motion.a>
-                      )}
-                      {links.details && (
-                        <motion.a
-                          href={links.details}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs rounded-xl font-mono font-medium border border-purple-400/50 backdrop-blur-sm"
-                          whileHover={{ 
-                            scale: 1.05,
-                            boxShadow: "0 0 20px rgba(168, 85, 247, 0.5)"
-                          }}
-                          whileTap={{ scale: 0.95 }}
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <ArrowTopRightOnSquareIcon className="w-3 h-3" />
-                          DATA
-                        </motion.a>
-                      )}
-                    </motion.div>
-                  )}
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Futuristic Interaction Indicator */}
-            <motion.div
-              className="flex items-center justify-center pt-3 border-t border-slate-200/20"
-              animate={{
-                opacity: isHovered ? 1 : 0.6,
-              }}
-              transition={{ duration: 0.3 }}
-            >
-              <motion.div
-                className="text-xs text-slate-500 flex items-center gap-3 font-mono"
-                animate={{
-                  y: isHovered ? -2 : 0,
-                }}
-                transition={{ duration: 0.3 }}
-              >
-                <span>{isExpanded ? "COLLAPSE_DATA" : "SCAN_FOR_INFO"}</span>
-                <motion.div
-                  className="flex gap-1"
-                  animate={{
-                    opacity: isHovered ? [0.3, 1, 0.3] : 0.5,
-                  }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                >
-                  <div className="w-1 h-1 bg-cyan-400 rounded-full" />
-                  <div className="w-1 h-1 bg-blue-400 rounded-full" />
-                  <div className="w-1 h-1 bg-purple-400 rounded-full" />
-                </motion.div>
-              </motion.div>
-            </motion.div>
-          </div>
+              +{hiddenTechCount} more
+            </button>
+          )}
         </div>
 
-        {/* Corner Tech Accents */}
-        <div className="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-cyan-400/60" />
-        <div className="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-cyan-400/60" />
+        {/* Expandable long description */}
+        <AnimatePresence initial={false}>
+          {isExpanded && (
+            <motion.p
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="overflow-hidden text-sm text-zinc-300 leading-relaxed"
+            >
+              {fullDescription}
+            </motion.p>
+          )}
+        </AnimatePresence>
+
+        {/* Actions — always visible */}
+        <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-white/[0.06] pt-4">
+          {links?.demo && (
+            <a
+              href={links.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-ink-950 transition-colors hover:bg-zinc-200"
+            >
+              <EyeIcon className="w-3.5 h-3.5" />
+              Demo
+            </a>
+          )}
+          {links?.github && (
+            <a
+              href={links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-zinc-200 transition-colors hover:bg-white/[0.08]"
+            >
+              <CodeBracketIcon className="w-3.5 h-3.5" />
+              Code
+            </a>
+          )}
+          {links?.details && (
+            <a
+              href={links.details}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-zinc-200 transition-colors hover:bg-white/[0.08]"
+            >
+              <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
+              Details
+            </a>
+          )}
+
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            aria-expanded={isExpanded}
+            aria-label={isExpanded ? `Show less about ${title}` : `Read more about ${title}`}
+            className="ml-auto inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition-colors hover:text-white"
+          >
+            {isExpanded ? "Show less" : "Read more"}
+            <motion.span
+              animate={{ rotate: isExpanded ? 180 : 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <ChevronDownIcon className="w-3.5 h-3.5" />
+            </motion.span>
+          </button>
+        </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 };

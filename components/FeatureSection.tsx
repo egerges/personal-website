@@ -4,7 +4,6 @@ import React from "react";
 import { motion } from "framer-motion";
 
 import { ExpandableCard } from "@components/ExpandableCard";
-import { TextGeneratedEffect } from "@components/TextGeneratedEffect";
 import Button from "@components/Button";
 
 interface Project {
@@ -83,46 +82,36 @@ const projects: Project[] = [
 
 export const FeatureSection: React.FC = () => {
   return (
-    <section className="relative w-full py-16 sm:py-20 lg:py-24">
-      {/* Subtle Background Pattern */}
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative w-full py-14 sm:py-16 lg:py-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 sm:mb-20"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-10 sm:mb-14"
         >
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-blue-900 to-purple-900 mb-6">
-            <TextGeneratedEffect words="Crafting Impactful Solutions."/>
-          </h1>
-          <motion.p 
-            className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          >
+          <p className="eyebrow mb-4">Selected Work</p>
+          <h2 className="section-title">
+            Crafting <span className="text-gradient">Impactful</span> Solutions.
+          </h2>
+          <p className="section-subtitle mt-5 max-w-3xl">
             Every client engagement tells a story of transformation. Here are the strategic solutions
             I&apos;ve delivered—each one combining technical expertise, business acumen, and innovative
             thinking to drive meaningful results.
-          </motion.p>
+          </p>
         </motion.div>
 
         {/* Projects Grid */}
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {projects.map((project, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className={index === 0 ? "md:col-span-2" : ""}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.55, delay: (index % 2) * 0.1 }}
             >
               <ExpandableCard
                 title={project.title}
@@ -137,29 +126,25 @@ export const FeatureSection: React.FC = () => {
               />
             </motion.div>
           ))}
-        </motion.div>
-        
-        <motion.div 
-          className="flex flex-col items-center gap-6 mt-16 sm:mt-20 text-center"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
+        </div>
+
+        <motion.div
+          className="flex flex-col items-center gap-6 mt-12 sm:mt-14 text-center"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
         >
-          <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
+          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
             Want to see how these solutions came to life?
             <br />
             Dive into the details and discover the stories behind the code.
           </p>
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Button
-              text="Start a Conversation"
-              variant="secondary"
-              link="/contact"
-            />
-          </motion.div>
+          <Button
+            text="Start a Conversation"
+            variant="secondary"
+            link="/contact"
+          />
         </motion.div>
       </div>
     </section>
