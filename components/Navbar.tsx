@@ -34,29 +34,30 @@ export const Navbar: React.FC = () => {
         className="fixed top-0 left-0 w-full z-50"
         aria-label="Main Navigation"
       >
-        <div
-          className={`transition-all duration-500 border-b ${
-            isScrolled
-              ? "bg-ink-950/80 backdrop-blur-xl border-white/[0.08]"
-              : "bg-transparent border-transparent"
-          }`}
-        >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+        <div className="px-4 pt-4 sm:px-6">
+          {/* Floating pill bar */}
+          <div
+            className={`mx-auto flex h-14 max-w-3xl items-center justify-between rounded-full border pl-2 pr-2 transition-colors duration-500 ${
+              isScrolled
+                ? "border-white/[0.12] bg-ink-900/90 backdrop-blur-xl shadow-[0_8px_32px_-12px_rgba(0,0,0,0.8)]"
+                : "border-white/[0.08] bg-ink-900/60 backdrop-blur-md"
+            }`}
+          >
             {/* Logo */}
             <Link
               href="/"
-              className="group flex items-center gap-2.5"
+              className="group flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-3"
               aria-label="Navigate to Home"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-primary to-pink-primary font-display text-sm font-bold text-ink-950">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-blue-primary to-pink-primary font-display text-sm font-bold text-ink-950">
                 EG
               </span>
-              <span className="font-display text-lg font-semibold tracking-tight text-white group-hover:text-zinc-300 transition-colors">
+              <span className="font-display text-base font-semibold tracking-tight text-white group-hover:text-zinc-300 transition-colors">
                 Elio Gerges
               </span>
             </Link>
 
-            {/* Desktop Navigation */}
+            {/* Desktop Navigation — centered links */}
             <div className="hidden md:flex items-center gap-1">
               {links.map((link) => {
                 const isActive =
@@ -67,45 +68,48 @@ export const Navbar: React.FC = () => {
                   <Link
                     key={link.label}
                     href={link.href}
-                    className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-300 ${
+                    className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
                       isActive
                         ? "text-white"
-                        : "text-zinc-400 hover:text-white hover:bg-white/[0.04]"
+                        : "text-zinc-400 hover:text-white hover:bg-white/[0.05]"
                     }`}
                     aria-label={`Navigate to ${link.label}`}
                   >
-                    {link.label}
                     {isActive && (
                       <motion.span
                         layoutId="nav-active"
-                        className="absolute inset-x-3 -bottom-px h-px bg-gradient-to-r from-blue-primary to-pink-primary"
+                        className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.06]"
                       />
                     )}
+                    <span className="relative">{link.label}</span>
                   </Link>
                 );
               })}
+            </div>
 
+            <div className="flex items-center gap-1">
+              {/* CTA */}
               <Link
                 href="/contact"
-                className="ml-4 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-ink-950 transition-all duration-300 hover:bg-zinc-200 hover:shadow-glow-blue"
+                className="hidden md:inline-flex rounded-full bg-white px-5 py-2 text-sm font-semibold text-ink-950 transition-all duration-300 hover:bg-zinc-200 hover:shadow-glow-blue"
                 aria-label="Navigate to Contact Page"
               >
                 Contact Me
               </Link>
-            </div>
 
-            {/* Mobile Hamburger Menu */}
-            <button
-              className="md:hidden rounded-lg p-2 text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
-            >
-              {isMenuOpen ? (
-                <XMarkIcon className="w-6 h-6" />
-              ) : (
-                <Bars3Icon className="w-6 h-6" />
-              )}
-            </button>
+              {/* Mobile Hamburger Menu */}
+              <button
+                className="md:hidden rounded-full p-2.5 text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors"
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
+              >
+                {isMenuOpen ? (
+                  <XMarkIcon className="w-6 h-6" />
+                ) : (
+                  <Bars3Icon className="w-6 h-6" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </motion.nav>
